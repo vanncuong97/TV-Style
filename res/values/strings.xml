@@ -1,0 +1,5 @@
+<resources>
+    <string name="plugin_name">TV Style</string>
+    <string name="plugin_uuid" translatable="false">ecc88076-b8ae-4c37-b7aa-4635d593a8d1</string>
+    <integer name="items_cache_duration_millis">900000</integer>
+</resources>

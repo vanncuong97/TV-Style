@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="vn.mivinhphuc.weather.studio"
+    android:versionCode="13" android:versionName="2.2-test">
+  <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+  <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <uses-feature android:name="android.software.leanback" android:required="false" />
+  <queries><package android:name="com.spocky.projengmenu"/></queries>
+  <application android:label="@string/plugin_name" android:icon="@drawable/tv_style_icon" android:banner="@drawable/tv_style_banner" android:allowBackup="false"
+      android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar">
+    <activity android:name=".Preview" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <provider android:name=".ImageProvider" android:authorities="vn.mivinhphuc.weather.studio.images"
+        android:exported="false" android:grantUriPermissions="true" />
+    <service android:name=".WeatherService" android:exported="true">
+      <intent-filter><action android:name="tv.projectivy.plugin.WALLPAPER_PROVIDER"/></intent-filter>
+      <meta-data android:name="apiVersion" android:value="1"/>
+      <meta-data android:name="uuid" android:value="@string/plugin_uuid"/>
+      <meta-data android:name="name" android:value="@string/plugin_name"/>
+      <meta-data android:name="settingsActivity" android:value=".Preview"/>
+      <meta-data android:name="itemsCacheDurationMillis" android:value="@integer/items_cache_duration_millis"/>
+      <meta-data android:name="updateMode" android:value="1"/>
+    </service>
+  </application>
+</manifest>

@@ -1,0 +1,13 @@
+/out/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.idsig
+local.properties
+.env
+.env.*
+.gradle/
+.idea/
+*.iml
