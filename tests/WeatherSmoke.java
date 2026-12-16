@@ -1,4 +1,4 @@
-package vn.mivinhphuc.weather.studio;
+package com.tvstyle.app;
 class WeatherSmoke {
     private static void eq(String expected, String actual) {
         if (!expected.equals(actual)) throw new AssertionError(actual);

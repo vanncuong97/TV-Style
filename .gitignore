@@ -11,3 +11,6 @@ local.properties
 .gradle/
 .idea/
 *.iml
+/classes/
+/tmp-ui*/
+/shots-ui*/

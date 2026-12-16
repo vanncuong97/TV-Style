@@ -1,7 +1,7 @@
-package vn.mivinhphuc.weather.studio;
+package com.tvstyle.app;
 
 import java.util.HashMap;
-import static vn.mivinhphuc.weather.studio.Appearance.Item.*;
+import static com.tvstyle.app.Appearance.Item.*;
 
 class AppearanceSmoke {
     private static void check(boolean ok, String message) {
@@ -9,6 +9,50 @@ class AppearanceSmoke {
     }
     public static void main(String[] args) {
         HashMap<String, Integer> saved = new HashMap<>();
+        String[] photos = {"5y6m35", "vp3dep", "3qg623"};
+        java.util.Set<String> titles = new java.util.HashSet<>();
+        for (int i = -1; i <= 13; i++) {
+            saved.put("theme", i);
+            int code = new Appearance(saved).get(THEME);
+            boolean personal = i >= 4 && i <= 6;
+            boolean retained = i >= 10 && i <= 12;
+            check(code == (personal || retained ? i : 10), "migrate saved wallpaper " + i);
+            check(Appearance.personal(code) == personal, "personal slot " + i);
+            if (personal) check(Appearance.wallpaperId(code) == null, "personal background " + i);
+            else {
+                check(photos[code-10].equals(Appearance.wallpaperId(code)), "wrong 4K asset " + i);
+                if (retained) check(titles.add(Appearance.themeName(code)), "unique 4K titles");
+            }
+        }
+        saved.clear();
+        check(new Appearance(saved).get(THEME) == 10, "default 4K photo");
+        check(Appearance.LAYOUTS.length == 28 && Appearance.LAYOUT_HINTS.length == 28, "28 choices");
+        for (int layout = 0; layout < 28; layout++) {
+            saved.put("layout", layout);
+            Appearance loaded = new Appearance(saved);
+            check(loaded.get(LAYOUT) == layout && loaded.copy().get(LAYOUT) == layout, "persist layout");
+            int n = loaded.widget();
+            boolean legacy = layout == 3 || layout == 7;
+            boolean stats = legacy || java.util.Arrays.asList(2,3,8,11,12,14,15,16).contains(n);
+            boolean hourly = java.util.Arrays.asList(3,5,7,8,9,10,11,12,16,20).contains(n);
+            boolean forecast = legacy || hourly || n == 17 || n == 18 || n == 19;
+            check(loaded.detail() == (stats || forecast), "forecast menu " + layout);
+            check(loaded.supportsDetail(HUMIDITY) == stats, "humidity " + layout);
+            check(loaded.supportsDetail(RANGE) == stats, "range " + layout);
+            check(loaded.supportsDetail(RAIN) == (stats || n == 18 || n == 20), "rain " + layout);
+            check(loaded.supportsDetail(FORECAST) == forecast, "forecast control " + layout);
+            check(loaded.hasHourly() == hourly, "hourly schedule " + layout);
+            loaded.set(FORECAST, 0);
+            check(!loaded.hasHourly(), "no scheduled updates for hidden hourly data");
+            check(loaded.supportsDetail(FORECAST) == forecast, "can restore hidden forecast");
+            loaded.set(FORECAST, 100);
+            check(loaded.widget() == Math.max(0,layout-7), "catalogue ID");
+            check(loaded.hasClock() == (layout==8 || layout>=12 && layout<=15), "clock schedule");
+            loaded.set(CONTENT, 1);
+            check(!loaded.hasHourly(), "offline calendar never uses hourly data");
+            check(!loaded.weather() && !loaded.detail(), "calendar only");
+        }
+        saved.clear();
         int[] anchors = {0, 2, 6, 8};
         int[] scales = {82, 100, 118};
         for (int corner = 0; corner < anchors.length; corner++) {

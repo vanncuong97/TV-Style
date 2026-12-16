@@ -1,4 +1,4 @@
-package vn.mivinhphuc.weather.studio;
+package com.tvstyle.app;
 
 import java.util.Calendar;
 import java.util.HashMap;
@@ -33,12 +33,16 @@ final class ForecastSmoke {
         cache.put("code", 1);
         cache.put("day", false);
         cache.put("fetched", fetched);
-        Weather.Data legacy = Weather.fromCache(cache, fetched);
+        check(Weather.fromCache(cache, "selected", fetched) == null, "unmarked cache");
+        cache.put("place", "selected");
+        check(Weather.fromCache(cache, null, fetched) == null, "no confirmed place");
+        check(Weather.fromCache(cache, "other", fetched) == null, "another location");
+        Weather.Data legacy = Weather.fromCache(cache, "selected", fetched);
         check("23°C".equals(legacy.temperature) && !legacy.isDay && legacy.humidity == null
-                && legacy.range == null && legacy.rain == null && legacy.next.length == 0, "v1.4 cache");
+                && legacy.range == null && legacy.rain == null && legacy.next.length == 0, "matching current-only data");
         cache.put("humidity", 76f);
         cache.put("daily", days.toString());
-        Weather.Data overnight = Weather.fromCache(cache, fetched + 1000);
+        Weather.Data overnight = Weather.fromCache(cache, "selected", fetched + 1000);
         check("21–27°".equals(overnight.range) && "0%".equals(overnight.rain), "midnight in Vietnam");
         check(overnight.next.length == 2 && "T2".equals(overnight.next[0].label), "no past days");
         Weather.Data expired = new Weather.Data(23.2, 1, false, fetched, 76, days, fetched + 7 * 86400000L);
@@ -51,10 +55,10 @@ final class ForecastSmoke {
         check(partial.humidity == null && partial.rain == null, "invalid percentages");
         check(partial.next.length == 1 && "T3".equals(partial.next[0].label), "incomplete days");
         cache.put("daily", "broken");
-        Weather.Data invalid = Weather.fromCache(cache, fetched);
+        Weather.Data invalid = Weather.fromCache(cache, "selected", fetched);
         check("76%".equals(invalid.humidity) && invalid.range == null, "corrupt daily cache");
         cache.put("temperature", Float.floatToIntBits(Float.NaN));
-        check(Weather.fromCache(cache, fetched) == null, "invalid cached temperature");
-        System.out.println("PASS: forecast, Vietnam midnight rollover, partial, expired and v1.4 data");
+        check(Weather.fromCache(cache, "selected", fetched) == null, "invalid cached temperature");
+        System.out.println("PASS: forecast, Vietnam midnight rollover, partial, expired and location-specific data");
     }
 }
