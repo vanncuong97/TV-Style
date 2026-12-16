@@ -2,13 +2,17 @@
 
 Hình nền 4K, thời tiết và lịch âm Việt Nam cho **Projectivy Launcher** trên Android TV và Google TV từ Android 6.0.
 
+**Mã Downloader · `6420672`**
+
+Trên TV, mở **Downloader**, nhập **6420672** và bấm **Go** để tải APK. [Liên kết ngắn](https://aftv.news/6420672) · [Kiểm tra đích tải](https://aftv.news/6420672+)
+
 [**Tải APK cho TV**](https://raw.githubusercontent.com/vanncuong97/TV-Style/main/releases/TV-Style.apk) · [Mã nguồn ZIP](https://raw.githubusercontent.com/vanncuong97/TV-Style/main/releases/TV-Style-v2.21-public-MaNguon.zip) · [SHA-256](releases/SHA256SUMS.txt) · [Hướng dẫn đầy đủ](README-vi.md)
 
 ![Màn hình chính của TV Style với hai hàng Hình nền và Widget thời tiết](docs/TV-Style-2.21-home.png)
 
 ## Cài đặt
 
-1. Tải và mở **TV-Style.apk** trên TV. Bản 2.21-public dùng mã gói `com.tvstyle.app`, mã phiên bản 33. Khi cập nhật từ cùng mã gói và chữ ký, chọn **Cập nhật** để giữ thiết lập.
+1. Mở **TV-Style.apk** sau khi tải xong và chọn **Cài đặt**. Bản 2.21-public dùng mã gói `com.tvstyle.app`, mã phiên bản 33. Khi cập nhật từ cùng mã gói và chữ ký, chọn **Cập nhật** để giữ thiết lập.
 2. Mở **TV Style**. Chọn địa điểm dự báo hoặc dùng **Chỉ lịch** để xem lịch ngoại tuyến.
 3. Trong **Projectivy Launcher**, mở **Cài đặt → Giao diện → Hình nền → Hình nền launcher → Plugins** rồi chọn **TV Style · 2.21**.
 
